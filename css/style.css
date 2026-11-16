@@ -964,27 +964,155 @@ a {
   background: transparent;
   border: none;
   padding: 0 6px;
+  text-decoration: none !important;
+  cursor: pointer;
+  outline: none;
   transition: transform 0.3s ease;
 }
 
 .tech-logo-wrapper:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 .tech-logo {
-  height: 54px;
+  height: 52px;
   width: auto;
   max-width: 130px;
   object-fit: contain;
   filter: grayscale(100%) contrast(1.05);
   opacity: 0.65;
   pointer-events: none;
-  transition: filter 0.3s ease, opacity 0.3s ease;
+  -webkit-user-drag: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tech-logo[src*="net_logo"] {
+  height: 40px;
+  border-radius: 8px;
+}
+
+.tech-logo[src*="spring"] {
+  height: 33px;
+  max-width: 115px;
+}
+
+.tech-logo[src*="django"] {
+  height: 32px;
+  max-width: 105px;
+}
+
+.tech-logo[src*="fastapi"] {
+  height: 29px;
+  max-width: 120px;
+}
+
+.tech-logo[src*="laravel"] {
+  height: 33px;
+  max-width: 115px;
 }
 
 .tech-logo-wrapper:hover .tech-logo {
   filter: grayscale(0%);
   opacity: 1;
+  transform: scale(1.06);
+}
+
+/* ========================================
+   AREAS OF FOCUS SECTION
+======================================== */
+.focus-section {
+  padding: 60px 0 50px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.focus-pills-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .focus-pills-container {
+    flex-wrap: nowrap; /* Wajib 1 baris menyamping di desktop/laptop, tidak turun */
+  }
+}
+
+.focus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111111;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: default;
+  user-select: none;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.focus-pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: #111111;
+  transition: stroke 0.25s ease, transform 0.25s ease;
+}
+
+.focus-pill:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.focus-pill:hover svg {
+  stroke: #ffffff;
+  transform: scale(1.1);
+}
+
+@media (max-width: 991.98px) {
+  .focus-pills-container {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .focus-section {
+    padding: 40px 0 35px 0;
+  }
+
+  .focus-pills-container {
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .focus-pill {
+    font-size: 12.5px;
+    padding: 7px 14px;
+    gap: 6px;
+  }
+
+  .focus-pill svg {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 /* Make sure contact detail links hover to blue even if hovering the parent list item */
@@ -2016,6 +2144,30 @@ body {
 
   .tech-logo {
     height: 44px;
+  }
+
+  .tech-logo[src*="net_logo"] {
+    height: 34px;
+  }
+
+  .tech-logo[src*="spring"] {
+    height: 28px;
+    max-width: 95px;
+  }
+
+  .tech-logo[src*="django"] {
+    height: 27px;
+    max-width: 90px;
+  }
+
+  .tech-logo[src*="fastapi"] {
+    height: 24px;
+    max-width: 100px;
+  }
+
+  .tech-logo[src*="laravel"] {
+    height: 28px;
+    max-width: 95px;
   }
 }
 
