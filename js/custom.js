@@ -28,33 +28,40 @@
 
 	// navigation
 	var OnePageNav = function() {
-		var navToggler = $('.navbar-toggler');
-		$(".smoothscroll[href^='#'], #pb-navbar ul li a[href^='#']").on('click', function(e) {
-		 	e.preventDefault();
-		 	var hash = this.hash;
-		 	if (!hash || !$(hash).length) return;
+		var $navbarCollapse = $('#navbarsExample09');
 
-		 	var navHeight = $('.site-navbar').outerHeight() || 70;
-		 	var targetTop = $(hash).offset().top - (navHeight - 15);
-		 	if (targetTop < 0) targetTop = 0;
+		$(document).on('click', "#pb-navbar a[href^='#'], .smoothscroll[href^='#']", function(e) {
+			var hash = this.hash;
+			if (!hash) return;
 
-		 	$('html, body').stop().animate({
-		    scrollTop: targetTop
-		  }, 700, 'easeInOutExpo', function(){
-		    if (history.pushState) {
-		      history.pushState(null, null, hash);
-		    }
-		  });
-		});
-		$("#pb-navbar ul li a[href^='#']").on('click', function(e){
-			if ( navToggler.is(':visible') ) {
-		  	navToggler.click();
-		  }
+			var $target = $(hash);
+			if (!$target.length) return;
+
+			e.preventDefault();
+
+			// Close mobile navbar cleanly if open
+			if ($navbarCollapse.hasClass('show')) {
+				$navbarCollapse.collapse('hide');
+			}
+
+			// Accurate fixed navbar offset: 65px on mobile, 70px on desktop
+			var isMobileView = $(window).width() < 992;
+			var navOffset = isMobileView ? 65 : 70;
+
+			var targetTop = (hash === '#section-home') ? 0 : Math.max(0, $target.offset().top - navOffset);
+
+			$('html, body').stop().animate({
+				scrollTop: targetTop
+			}, 600, 'easeInOutExpo', function(){
+				if (history.pushState) {
+					history.pushState(null, null, hash);
+				}
+			});
 		});
 
 		$('body').on('activate.bs.scrollspy', function () {
-		  console.log('nice');
-		})
+			// scrollspy hook
+		});
 	};
 	
 
@@ -172,28 +179,8 @@
 
 
 
-	// Page Nav
-	var clickMenu = function() {
-
-		$('.navbar-nav a:not([class="external"])').click(function(event){
-
-			var section = $(this).data('nav-section'),
-				navbar = $('.navbar-nav');
-				if (isMobile.any()) {
-					$('.navbar-toggle').click();
-				}
-				if ( $('[data-section="' + section + '"]').length ) {
-			    	$('html, body').animate({
-			        	scrollTop: $('[data-section="' + section + '"]').offset().top
-			    	}, 500, 'easeInOutExpo');
-			   }
-
-		    event.preventDefault();
-		    return false;
-		});
-
-
-	};
+	// Page Nav (Legacy superseded by unified OnePageNav)
+	var clickMenu = function() {};
 
 	// Reflect scrolling in navigation
 	var navActive = function(section) {
@@ -229,22 +216,7 @@
 	};
 
 
-	var smoothScroll = function() {
-		var $root = $('html, body');
-
-		$('.smoothscroll').click(function () {
-			var hash = $.attr(this, 'href');
-			if (hash && $(hash).length) {
-				var navHeight = $('.site-navbar').outerHeight() || 70;
-				var targetTop = $(hash).offset().top - (navHeight - 15);
-				if (targetTop < 0) targetTop = 0;
-				$root.stop().animate({
-					scrollTop: targetTop
-				}, 700, 'easeInOutExpo');
-			}
-			return false;
-		});
-	};
+	var smoothScroll = function() {};
 	
 	var magnificPopupControl = function() {
 
@@ -336,8 +308,6 @@
 		offCanvasNav();
 		contentWayPoint();
 		navbarState();
-		clickMenu();
-		smoothScroll();
 		portfolioMasonry();
 	});
 
