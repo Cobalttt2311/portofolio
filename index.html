@@ -20,7 +20,7 @@
 	<link rel="stylesheet" href="fonts/icomoon/style.css">
 
 	<link rel="stylesheet" href="css/bootstrap.css">
-	<link rel="stylesheet" href="css/style.css?v=6.9">
+	<link rel="stylesheet" href="css/style.css?v=7.3">
 
 	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&display=swap"
 		rel="stylesheet">
@@ -242,53 +242,125 @@
 		</div>
 	</section> <!-- .section -->
 
-	<!-- Areas of Focus Section (Between Resume and Tech Stack) -->
+	<!-- Areas of Focus Section (Full-Width Rotating Showcase) -->
 	<section class="site-section focus-section" id="section-focus">
 		<div class="container">
-			<div class="section-heading text-center scroll-reveal">
-				<h2>Areas of <strong>Focus</strong></h2>
+			<div class="focus-section-inner scroll-reveal">
+				<div class="focus-card-header">
+					<h2 class="focus-card-main-title">Areas of <strong>Focus</strong></h2>
+				</div>
+
+				<div class="focus-card-body">
+					<div class="focus-slide-content" id="focusSlideContent">
+						<h3 class="focus-active-title" id="focusActiveTitle">Backend Development</h3>
+						<p class="focus-active-desc" id="focusActiveDesc">
+							Building the server-side core of applications through RESTful APIs, controllers, business logic, and authentication systems. Experienced in developing and maintaining reliable backend services using .NET 8, Spring Boot, Django, and FastAPI, complete with centralized documentation and Postman testing.
+						</p>
+					</div>
+
+					<div class="focus-controls" aria-label="Focus area navigation">
+						<button type="button" class="focus-nav-btn" id="focusPrevBtn" aria-label="Previous focus area">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+								<polyline points="15 18 9 12 15 6"></polyline>
+							</svg>
+						</button>
+						<div class="focus-dots" id="focusDots">
+							<button type="button" class="focus-dot active" data-index="0" aria-label="Backend Development"></button>
+							<button type="button" class="focus-dot" data-index="1" aria-label="Web Development"></button>
+							<button type="button" class="focus-dot" data-index="2" aria-label="Artificial Intelligence &amp; Machine Learning"></button>
+							<button type="button" class="focus-dot" data-index="3" aria-label="Data Science"></button>
+							<button type="button" class="focus-dot" data-index="4" aria-label="Data Engineering"></button>
+						</div>
+						<button type="button" class="focus-nav-btn" id="focusNextBtn" aria-label="Next focus area">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+								<polyline points="9 18 15 12 9 6"></polyline>
+							</svg>
+						</button>
+					</div>
+				</div>
 			</div>
-			<div class="focus-pills-container scroll-reveal delay-1">
-				<div class="focus-pill">
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-						<rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-						<rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-						<line x1="6" y1="6" x2="6.01" y2="6"></line>
-						<line x1="6" y1="18" x2="6.01" y2="18"></line>
-					</svg>
-					<span>Backend Development</span>
-				</div>
-				<div class="focus-pill">
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-						<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-						<path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-						<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-					</svg>
-					<span>Data Engineering</span>
-				</div>
-				<div class="focus-pill">
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-						<path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z"></path>
-						<path d="M19 16L20.2 18.8L23 20L20.2 21.2L19 24L17.8 21.2L15 20L17.8 18.8L19 16Z"></path>
-					</svg>
-					<span>Artificial Intelligence & Machine Learning</span>
-				</div>
-				<div class="focus-pill">
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-						<polyline points="16 18 22 12 16 6"></polyline>
-						<polyline points="8 6 2 12 8 18"></polyline>
-					</svg>
-					<span>Web Development</span>
-				</div>
-				<div class="focus-pill">
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-						<line x1="18" y1="20" x2="18" y2="10"></line>
-						<line x1="12" y1="20" x2="12" y2="4"></line>
-						<line x1="6" y1="20" x2="6" y2="14"></line>
-						<line x1="2" y1="20" x2="22" y2="20"></line>
-					</svg>
-					<span>Data Science</span>
-				</div>
+		</div>
+
+		<!-- Dynamic Bottom-Right Decorative Monochrome Icons per Focus -->
+		<div class="focus-card-decor" aria-hidden="true">
+			<!-- 0: Backend Development (API / Server / Terminal) -->
+			<div class="focus-decor-group active" data-decor-index="0">
+				<svg class="focus-decor-icon focus-decor-primary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+					<rect x="8" y="10" width="48" height="18" rx="5"></rect>
+					<rect x="8" y="36" width="48" height="18" rx="5"></rect>
+					<circle cx="18" cy="19" r="2" fill="currentColor"></circle>
+					<circle cx="18" cy="45" r="2" fill="currentColor"></circle>
+					<line x1="28" y1="19" x2="46" y2="19"></line>
+					<line x1="28" y1="45" x2="46" y2="45"></line>
+				</svg>
+				<svg class="focus-decor-icon focus-decor-secondary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+					<polyline points="22 20 10 32 22 44"></polyline>
+					<polyline points="42 20 54 32 42 44"></polyline>
+					<line x1="35" y1="16" x2="29" y2="48"></line>
+				</svg>
+			</div>
+
+			<!-- 1: Web Development (Browser / Globe) -->
+			<div class="focus-decor-group" data-decor-index="1">
+				<svg class="focus-decor-icon focus-decor-primary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+					<rect x="6" y="12" width="52" height="40" rx="7"></rect>
+					<line x1="6" y1="24" x2="58" y2="24"></line>
+					<circle cx="15" cy="18" r="1.8" fill="currentColor"></circle>
+					<circle cx="23" cy="18" r="1.8" fill="currentColor"></circle>
+					<rect x="16" y="32" width="14" height="11" rx="2"></rect>
+					<line x1="37" y1="34" x2="49" y2="34"></line>
+					<line x1="37" y1="42" x2="45" y2="42"></line>
+				</svg>
+				<svg class="focus-decor-icon focus-decor-secondary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="32" cy="32" r="22"></circle>
+					<ellipse cx="32" cy="32" rx="10" ry="22"></ellipse>
+					<line x1="10" y1="32" x2="54" y2="32"></line>
+				</svg>
+			</div>
+
+			<!-- 2: AI & ML (Spark / Neural Nodes) -->
+			<div class="focus-decor-group" data-decor-index="2">
+				<svg class="focus-decor-icon focus-decor-primary" viewBox="0 0 64 64" fill="currentColor">
+					<path d="M32 6l6.2 17.8L56 30l-17.8 6.2L32 54l-6.2-17.8L8 30l17.8-6.2L32 6z"></path>
+				</svg>
+				<svg class="focus-decor-icon focus-decor-secondary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="18" cy="18" r="6"></circle>
+					<circle cx="48" cy="20" r="6"></circle>
+					<circle cx="32" cy="48" r="6"></circle>
+					<line x1="23" y1="21" x2="42" y2="20"></line>
+					<line x1="21" y1="23" x2="29" y2="42"></line>
+					<line x1="45" y1="25" x2="35" y2="42"></line>
+				</svg>
+			</div>
+
+			<!-- 3: Data Science (Analytics Chart / Trend) -->
+			<div class="focus-decor-group" data-decor-index="3">
+				<svg class="focus-decor-icon focus-decor-primary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="10" y1="52" x2="54" y2="52"></line>
+					<rect x="14" y="34" width="8" height="18" rx="2" fill="currentColor"></rect>
+					<rect x="28" y="22" width="8" height="30" rx="2" fill="currentColor"></rect>
+					<rect x="42" y="12" width="8" height="40" rx="2" fill="currentColor"></rect>
+				</svg>
+				<svg class="focus-decor-icon focus-decor-secondary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+					<polyline points="10 44 24 30 36 38 54 16"></polyline>
+					<polyline points="42 16 54 16 54 28"></polyline>
+				</svg>
+			</div>
+
+			<!-- 4: Data Engineering (Database / Pipeline) -->
+			<div class="focus-decor-group" data-decor-index="4">
+				<svg class="focus-decor-icon focus-decor-primary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+					<ellipse cx="32" cy="15" rx="20" ry="7"></ellipse>
+					<path d="M52 32c0 3.9-9 7-20 7s-20-3.1-20-7"></path>
+					<path d="M12 15v34c0 3.9 9 7 20 7s20-3.1 20-7V15"></path>
+				</svg>
+				<svg class="focus-decor-icon focus-decor-secondary" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="14" cy="32" r="6"></circle>
+					<circle cx="50" cy="18" r="6"></circle>
+					<circle cx="50" cy="46" r="6"></circle>
+					<line x1="20" y1="30" x2="44" y2="20"></line>
+					<line x1="20" y1="34" x2="44" y2="44"></line>
+				</svg>
 			</div>
 		</div>
 	</section>
@@ -1427,6 +1499,114 @@
 	<!-- Google Map -->
 	<!-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
     	<script src="js/google-map.js"></script> -->
+
+	<!-- Areas of Focus Interactive Switcher -->
+	<script>
+		(function () {
+			var focusItems = [
+				{
+					title: 'Backend Development',
+					desc: 'Building the server-side core of applications through RESTful APIs, controllers, business logic, and authentication systems. Experienced in developing and maintaining reliable backend services using .NET 8, Spring Boot, Django, and FastAPI, complete with centralized documentation and Postman testing.'
+				},
+				{
+					title: 'Web Development',
+					desc: 'Developing end-to-end web applications from responsive user interfaces to backend integration. Previously built enterprise monitoring web dashboards for Telkomsel during my internship at PT Neural Technologies Indonesia, and currently working as a Web Developer at Kementerian Pekerjaan Umum building the SIPSPSE monitoring platform with Django and React.'
+				},
+				{
+					title: 'Artificial Intelligence & Machine Learning',
+					desc: 'Driven by curiosity about how intelligent systems work, I am actively learning and strengthening my fundamentals in AI and machine learning. Through hands-on academic projects, I have explored computer vision and neural networks—building a real-time CNN face recognition app and a MediaPipe pose-tracking system.'
+				},
+				{
+					title: 'Data Science',
+					desc: 'Processing raw data using analytical methods and algorithms to turn numbers into actionable insights and decisions. Applied this in building a basketball player position recommendation system using the AHP algorithm, as well as evaluating driver and race performance analytics from historical Formula 1 datasets.'
+				},
+				{
+					title: 'Data Engineering',
+					desc: 'Designing database schemas, writing optimized SQL queries, and building automated pipelines to ingest, clean, and validate data. Experienced in processing large-scale telecommunications metrics with ClickHouse at PT Neural Technologies Indonesia, designing database schemas at Kementerian Pekerjaan Umum, and automating Kaggle F1 data ingestion into PostgreSQL.'
+				}
+			];
+
+			var sectionEl = document.getElementById('section-focus');
+			var slideContentEl = document.getElementById('focusSlideContent');
+			var titleEl = document.getElementById('focusActiveTitle');
+			var descEl = document.getElementById('focusActiveDesc');
+			var dots = document.querySelectorAll('#focusDots .focus-dot');
+			var decorGroups = document.querySelectorAll('#section-focus .focus-decor-group');
+			var prevBtn = document.getElementById('focusPrevBtn');
+			var nextBtn = document.getElementById('focusNextBtn');
+
+			if (!sectionEl || !slideContentEl || !titleEl || !descEl) return;
+
+			var currentIndex = 0;
+			var autoTimer = null;
+			var switchTimeout = null;
+
+			function showFocus(index) {
+				var nextIndex = (index + focusItems.length) % focusItems.length;
+				if (nextIndex === currentIndex) return;
+				currentIndex = nextIndex;
+
+				clearTimeout(switchTimeout);
+				slideContentEl.classList.add('is-switching');
+
+				dots.forEach(function (dot, i) {
+					dot.classList.toggle('active', i === currentIndex);
+				});
+				decorGroups.forEach(function (group, i) {
+					group.classList.toggle('active', i === currentIndex);
+				});
+
+				switchTimeout = setTimeout(function () {
+					titleEl.textContent = focusItems[currentIndex].title;
+					descEl.textContent = focusItems[currentIndex].desc;
+					slideContentEl.classList.remove('is-switching');
+				}, 180);
+			}
+
+			function startAutoRotate() {
+				stopAutoRotate();
+				autoTimer = setInterval(function () {
+					showFocus(currentIndex + 1);
+				}, 5500);
+			}
+
+			function stopAutoRotate() {
+				if (autoTimer) {
+					clearInterval(autoTimer);
+					autoTimer = null;
+				}
+			}
+
+			if (prevBtn) {
+				prevBtn.addEventListener('click', function () {
+					showFocus(currentIndex - 1);
+					startAutoRotate();
+				});
+			}
+
+			if (nextBtn) {
+				nextBtn.addEventListener('click', function () {
+					showFocus(currentIndex + 1);
+					startAutoRotate();
+				});
+			}
+
+			dots.forEach(function (dot) {
+				dot.addEventListener('click', function () {
+					var idx = parseInt(dot.getAttribute('data-index'), 10);
+					if (!isNaN(idx)) {
+						showFocus(idx);
+						startAutoRotate();
+					}
+				});
+			});
+
+			sectionEl.addEventListener('mouseenter', stopAutoRotate);
+			sectionEl.addEventListener('mouseleave', startAutoRotate);
+
+			startAutoRotate();
+		})();
+	</script>
 
 	<!-- Scroll Reveal Observer -->
 	<script>

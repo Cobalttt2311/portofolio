@@ -1033,95 +1033,234 @@ a {
    AREAS OF FOCUS SECTION
 ======================================== */
 .focus-section {
-  padding: 60px 0 50px 0;
+  position: relative;
+  padding: 56px 0 64px 0;
   background: #ffffff;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
 }
 
-.focus-pills-container {
+.focus-section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.focus-card-header {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 30px;
-  width: 100%;
+  justify-content: flex-end;
+  margin-bottom: 16px;
 }
 
-@media (min-width: 992px) {
-  .focus-pills-container {
-    flex-wrap: nowrap; /* Wajib 1 baris menyamping di desktop/laptop, tidak turun */
-  }
+.focus-card-main-title {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
-.focus-pill {
+.focus-card-main-title strong {
+  font-weight: 800;
+  color: #111111;
+}
+
+.focus-card-body {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+}
+
+.focus-slide-content {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  min-height: 126px;
+}
+
+.focus-slide-content.is-switching {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.focus-active-title {
+  margin: 0 0 10px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.02em;
+}
+
+.focus-active-desc {
+  margin: 0 0 24px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #64748b;
+  max-width: 660px;
+  text-align: justify;
+}
+
+.focus-controls {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  background: #ffffff;
+  gap: 12px;
+}
+
+.focus-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f8fafc;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 999px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
   color: #111111;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: default;
-  user-select: none;
-  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.22s ease;
 }
 
-.focus-pill svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  stroke: #111111;
-  transition: stroke 0.25s ease, transform 0.25s ease;
-}
-
-.focus-pill:hover {
+.focus-nav-btn:hover {
   background: #111111;
   color: #ffffff;
   border-color: #111111;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-.focus-pill:hover svg {
-  stroke: #ffffff;
-  transform: scale(1.1);
+.focus-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.focus-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.18);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focus-dot.active {
+  width: 26px;
+  background: #111111;
+}
+
+/* Bottom-right decorative bold monochrome icons */
+.focus-card-decor {
+  position: absolute;
+  bottom: 28px;
+  right: max(32px, calc((100% - 1140px) / 2 + 15px));
+  width: 220px;
+  height: 125px;
+  color: #111111;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.focus-decor-group {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focus-decor-group.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.focus-decor-icon {
+  display: block;
+}
+
+.focus-decor-primary {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-8deg);
+}
+
+.focus-decor-secondary {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 10px;
+  transform: rotate(10deg);
 }
 
 @media (max-width: 991.98px) {
-  .focus-pills-container {
-    flex-wrap: wrap;
-    gap: 8px;
+  .focus-card-body {
+    max-width: 100%;
+  }
+
+  .focus-card-decor {
+    right: 24px;
+    width: 175px;
+    height: 100px;
+  }
+
+  .focus-decor-primary {
+    width: 88px;
+    height: 88px;
+  }
+
+  .focus-decor-secondary {
+    width: 66px;
+    height: 66px;
   }
 }
 
 @media (max-width: 767.98px) {
   .focus-section {
-    padding: 40px 0 35px 0;
+    padding: 40px 0 72px 0;
   }
 
-  .focus-pills-container {
-    gap: 8px;
-    margin-top: 18px;
+  .focus-card-header {
+    margin-bottom: 12px;
   }
 
-  .focus-pill {
-    font-size: 12.5px;
-    padding: 7px 14px;
-    gap: 6px;
+  .focus-card-main-title {
+    font-size: 26px;
   }
 
-  .focus-pill svg {
-    width: 14px;
-    height: 14px;
+  .focus-slide-content {
+    min-height: 155px;
+  }
+
+  .focus-active-title {
+    font-size: 20px;
+  }
+
+  .focus-active-desc {
+    font-size: 14.5px;
+    margin-bottom: 20px;
+  }
+
+  .focus-card-decor {
+    bottom: 18px;
+    right: 16px;
+    width: 145px;
+    height: 82px;
+  }
+
+  .focus-decor-primary {
+    width: 72px;
+    height: 72px;
+  }
+
+  .focus-decor-secondary {
+    width: 54px;
+    height: 54px;
   }
 }
 
